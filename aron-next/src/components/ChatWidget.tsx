@@ -55,7 +55,7 @@ export default function ChatWidget({ locale }: { locale: Locale }) {
   // Nút chat hiện nhẹ nhàng sau ~1,5 giây
   useEffect(() => { const id = setTimeout(() => setReady(true), 1500); return () => clearTimeout(id); }, []);
 
-  // Lời chào nhỏ: hiện một lần mỗi phiên, sau 8 giây hoặc khi khách đã cuộn qua ~1/3 trang; tự ẩn sau 14 giây
+  // Lời chào nhỏ: hiện một lần mỗi phiên, sau 12 giây hoặc khi khách đã cuộn qua ~1/3 trang; tự ẩn sau 14 giây
   useEffect(() => {
     if (open || !ready) return;
     try { if (sessionStorage.getItem(TK) === "1") return; } catch { /* bỏ qua */ }
@@ -66,9 +66,7 @@ export default function ChatWidget({ locale }: { locale: Locale }) {
       if (done) return;
       done = true; off();
       try { sessionStorage.setItem(TK, "1"); } catch { /* bỏ qua */ }
-      // Máy tính: tự mở khung chat (nhẹ nhàng, không giành con trỏ). Điện thoại / trang có form: chỉ hiện lời chào nhỏ.
-      const desktop = window.matchMedia("(min-width: 768px)").matches;
-      if (desktop && !formPage) { setAuto(true); setOpen(true); return; }
+      // Mọi thiết bị: chỉ hiện bong bóng lời chào nhỏ, không tự mở khung chat để khỏi che nội dung khách đang đọc
       setTeaser(true);
       hide = setTimeout(() => setTeaser(false), 14000);
     };

@@ -62,12 +62,12 @@
             {
               "icon": "/img/icons/partner.svg",
               "title": "Đối tác tin cậy trong chuyển đổi số",
-              "text": "Đồng hành cùng gần 50 doanh nghiệp tại Việt Nam trên hành trình chuyển đổi số thành công với các công nghệ Oracle tiên tiến."
+              "text": "Đồng hành cùng hơn 50+ doanh nghiệp tại Việt Nam trên hành trình chuyển đổi số thành công với các công nghệ Oracle tiên tiến."
             },
             {
               "icon": "/img/icons/people.svg",
               "title": "Đội ngũ chuyên gia Oracle tận tâm",
-              "text": "Với hơn 50+ chuyên gia tư vấn Oracle trong nhiều giải pháp liên quan đến Finance, Manufacturing, Operations và hơn thế nữa."
+              "text": "Với hơn 55+ chuyên gia tư vấn Oracle trong nhiều giải pháp liên quan đến Finance, Manufacturing, Operations và hơn thế nữa."
             }
           ]
         },
@@ -304,19 +304,19 @@
             {
               "icon": "/img/icons/partner.svg",
               "title": "Trusted Partner in Digital Transformation",
-              "text": "Accompanying nearly 50 businesses in Vietnam on the journey of successful digital transformation with cutting-edge Oracle technologies."
+              "text": "Accompanying more than 50+ businesses in Vietnam on the journey of successful digital transformation with cutting-edge Oracle technologies."
             },
             {
               "icon": "/img/icons/people.svg",
               "title": "Dedicated Team of Oracle Specialists",
-              "text": "With more than 50+ Oracle consultants in many solutions related to Finance, Manufacturing, Operations and more."
+              "text": "With more than 55+ Oracle consultants in many solutions related to Finance, Manufacturing, Operations and more."
             }
           ]
         },
         {
           "type": "linkList",
           "variant": "icons",
-          "title": "Let discover",
+          "title": "Let's discover",
           "items": [
             {
               "icon": "receipt_long",
@@ -520,7 +520,7 @@
         {
           "type": "story",
           "title": "Hành trình phát triển",
-          "text": "Được thành lập vào năm 2009, ARON Consulting Services JSC đã tạo dựng được sự hiện diện mạnh mẽ trong ngành, cung cấp các giải pháp thành công cho hơn 50 khách hàng doanh nghiệp có giá trị. Nhóm của chúng tôi bao gồm 50-200 chuyên gia có tay nghề cao, có kiến thức chuyên môn sâu rộng về triển khai Oracle ERP và có kiến thức chuyên sâu về các xu hướng mới nhất của ngành. Là một đối tác đáng tin cậy, trọng tâm thương mại chính của chúng tôi xoay quanh việc Triển khai Oracle, đáp ứng nhu cầu đa dạng của các doanh nghiệp thuộc nhiều lĩnh vực. Các dịch vụ của chúng tôi bao gồm triển khai Oracle E-Business Suite, triển khai Oracle Cloud Applications, quản lý Oracle Database và thiết lập Oracle Cloud Infrastructure. Những giải pháp này được thiết kế để nâng cao hiệu quả, năng suất và khả năng mở rộng đồng thời cho phép hoạt động kinh doanh liền mạch.",
+          "text": "Được thành lập vào năm 2009, ARON Consulting Services JSC đã tạo dựng được sự hiện diện mạnh mẽ trong ngành, cung cấp các giải pháp thành công cho hơn 50+ khách hàng doanh nghiệp có giá trị. Nhóm của chúng tôi bao gồm 50-200 chuyên gia có tay nghề cao, có kiến thức chuyên môn sâu rộng về triển khai Oracle ERP và có kiến thức chuyên sâu về các xu hướng mới nhất của ngành. Là một đối tác đáng tin cậy, trọng tâm thương mại chính của chúng tôi xoay quanh việc Triển khai Oracle, đáp ứng nhu cầu đa dạng của các doanh nghiệp thuộc nhiều lĩnh vực. Các dịch vụ của chúng tôi bao gồm triển khai Oracle E-Business Suite, triển khai Oracle Cloud Applications, quản lý Oracle Database và thiết lập Oracle Cloud Infrastructure. Những giải pháp này được thiết kế để nâng cao hiệu quả, năng suất và khả năng mở rộng đồng thời cho phép hoạt động kinh doanh liền mạch.",
           "image": "/img/aron_team.jpg"
         },
         {
@@ -568,7 +568,7 @@
         {
           "type": "story",
           "title": "Development Journey",
-          "text": "Established in 2009, ARON Consulting Services JSC has established a strong presence in the industry, delivering successful solutions to over 50 valued business customers. Our team comprises 50-200 highly skilled professionals who possess extensive expertise in Oracle ERP implementation and possess in-depth knowledge of the latest industry trends. As a trusted partner, our main commercial focus revolves around Oracle Implementation, catering to the diverse needs of businesses across sectors. Our offerings include implementing Oracle E-Business Suite, Oracle Cloud Applications deployment, Oracle Database management, and setting up Oracle Cloud Infrastructure. These solutions are designed to enhance efficiency, productivity, and scalability while enabling seamless business operations.",
+          "text": "Established in 2009, ARON Consulting Services JSC has established a strong presence in the industry, delivering successful solutions to more than 50+ valued business customers. Our team comprises 50-200 highly skilled professionals who possess extensive expertise in Oracle ERP implementation and possess in-depth knowledge of the latest industry trends. As a trusted partner, our main commercial focus revolves around Oracle Implementation, catering to the diverse needs of businesses across sectors. Our offerings include implementing Oracle E-Business Suite, Oracle Cloud Applications deployment, Oracle Database management, and setting up Oracle Cloud Infrastructure. These solutions are designed to enhance efficiency, productivity, and scalability while enabling seamless business operations.",
           "image": "/img/aron_team.jpg"
         },
         {
