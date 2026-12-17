@@ -30,7 +30,13 @@ export async function middleware(req: NextRequest) {
         },
       },
     });
-    const { data } = await supabase.auth.getUser();
+    // Nếu Supabase không phản hồi (đang tạm dừng/quá tải) thì báo rõ thay vì để Vercel báo 504.
+    const timeout = new Promise<null>((r) => setTimeout(() => r(null), 6000));
+    const got = await Promise.race([supabase.auth.getUser(), timeout]);
+    if (!got) {
+      return new NextResponse("Hệ thống dữ liệu (Supabase) đang không phản hồi. Vui lòng thử lại sau hoặc kiểm tra dự án Supabase.", { status: 503 });
+    }
+    const { data } = got;
     const open = ["/admin/login", "/admin/forgot", "/admin/auth/callback"];
     if (!data.user && !open.includes(pathname)) {
       return NextResponse.redirect(new URL("/admin/login", req.url));
