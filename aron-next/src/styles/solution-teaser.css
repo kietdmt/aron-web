@@ -1,0 +1,38 @@
+/* Khối "Sơ đồ giải pháp" trên trang chủ */
+.st-grid { display: grid; grid-template-columns: minmax(280px, .8fr) 1.2fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+.st-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1F5A4D; }
+.st-eyebrow::before { content: ""; width: 28px; height: 2px; background: #E0B060; }
+.st-copy .section-title { text-align: left; margin-inline: 0; }
+.st-text { margin: 14px 0 18px; color: #5d564e; line-height: 1.65; }
+.st-flows { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.st-flows li { font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #E7DFD2; color: #3b3631; }
+
+.st-map { display: block; padding: clamp(16px, 2.2vw, 26px); border-radius: 22px; background: #FAF9F7; border: 1px solid #E7DFD2; box-shadow: 0 30px 60px -40px rgba(60, 40, 20, .55); text-decoration: none; color: inherit; transition: transform .3s, box-shadow .3s; }
+.st-map:hover { transform: translateY(-4px); box-shadow: 0 40px 70px -40px rgba(60, 40, 20, .6); }
+.st-map:focus-visible { outline: 3px solid #E0B060; outline-offset: 4px; }
+.st-board { position: relative; width: 100%; }
+.st-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.st-arrows path { fill: none; stroke: #C8664B; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 5 5; opacity: .55; animation: st-flow 1.4s linear infinite; }
+@keyframes st-flow { to { stroke-dashoffset: -20; } }
+.st-node { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8%; background: #fff; border: 1px solid #E7DFD2; border-radius: 12px; box-shadow: 0 10px 20px -16px rgba(60, 40, 20, .5); animation: st-pop .5s ease both; }
+.st-node i { width: 30%; aspect-ratio: 1; max-width: 34px; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c) 80%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 72%, #000)); }
+.st-node i svg { width: 62%; height: 62%; }
+.st-node b { font-size: clamp(.62rem, 1vw, .8rem); font-weight: 800; letter-spacing: .03em; color: #8a5a1d; }
+@keyframes st-pop { from { opacity: 0; transform: scale(.9); } }
+.st-integ { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; padding: 10px 12px; border-radius: 14px; background: #F3EADC; border: 1px dashed #DCCFB9; }
+.st-integ-lbl { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8a5a1d; margin-right: 4px; }
+.st-chip { font-size: .76rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: #fff; color: #3b3631; }
+
+@media (max-width: 900px) {
+  .st-grid { grid-template-columns: 1fr; }
+  .st-node b { display: none; }
+  .st-node i { width: 52%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-arrows path, .st-node { animation: none; }
+  .st-map:hover { transform: none; }
+}
+/* Tiêu đề canh trái: gạch trang trí canh trái theo, bớt khoảng trống dưới */
+.st .st-copy .section-title { margin-bottom: 28px; }
+.st .st-copy .section-title::after { left: 0 !important; transform: none !important; }

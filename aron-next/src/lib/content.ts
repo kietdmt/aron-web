@@ -95,7 +95,8 @@ export function getNav(locale: Locale) {
   const label = (s: string) => s.replace(/^ARON\s*\|\s*/i, "");
   const by = (kind: Page["kind"]): NavItem[] =>
     pagesSeed.filter((p) => p.kind === kind).map((p) => ({ href: p.slug, label: label(p.title[locale]) }));
-  return { services: by("service"), industries: by("industry"), solutions: by("solution") };
+  const map: NavItem = { href: "/solutions/", label: locale === "vi" ? "Sơ đồ giải pháp Oracle ERP" : "Oracle ERP solution map" };
+  return { services: by("service"), industries: by("industry"), solutions: [map, ...by("solution")] };
 }
 
 /* ===================== Tin tức / Blog ===================== */

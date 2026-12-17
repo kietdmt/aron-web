@@ -8,8 +8,10 @@ import Footer from "@/components/Footer";
 import PreFooter from "@/components/PreFooter";
 import ChatWidget from "@/components/ChatWidget";
 import ScrollReveal from "@/components/ScrollReveal";
+import Fx from "@/components/Fx";
 import { chatEnabled } from "@/lib/chat/providers";
 import "@/styles/globals.css";
+import "@/styles/fx.css"; // hiệu ứng: icon tự vẽ, parallax, thẻ nghiêng, chuyển trang
 import "@/styles/v5.css"; // v5: Redwood ấm — gỡ dòng này và chữ "v5" bên dưới để quay lại giao diện v4
 
 const font = Montserrat({ subsets: ["latin", "vietnamese"], display: "swap", variable: "--font-sans" });
@@ -47,6 +49,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <PreFooter locale={locale} />
         <Footer locale={locale} nav={nav} />
         <ScrollReveal />
+        <Fx />
         {chatEnabled() && <ChatWidget locale={locale} />}
       </body>
     </html>

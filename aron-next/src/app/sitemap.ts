@@ -6,7 +6,7 @@ const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aron.com.vn";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = (await allPostSlugs()).map((s) => `/blog/${s}/`);
-  const slugs = [...allPageSlugs(), ...allJobSlugs(), "/blog/", ...posts];
+  const slugs = [...allPageSlugs(), ...allJobSlugs(), "/blog/", "/solutions/", ...posts];
   return slugs.flatMap((s) =>
     locales.map((l) => ({
       url: `${site}/${l}${s}`,
