@@ -206,3 +206,17 @@ html.v5 .mega-title { color: #f4ede2 !important; }
 
 /* Banner trang chủ: nền navy xanh dương như bản thiết kế (thay cho nền teal + đồi hồng của v4). Hiệu ứng lá bay và hình minh hoạ giữ nguyên */
 html.v5 .hero-home { background-color: #1e3346 !important; background-image: url("/img/art/bg-hero-v5.svg") !important; background-size: cover !important; background-position: center bottom !important; }
+
+/* ===== v5.1 — chỉnh sau khi review bản Vercel ===== */
+/* Banner trang chủ: bớt khoảng trống dưới nút (trước đây chừa chỗ cho thẻ số liệu nổi) */
+html.v5 .hero-home { padding-bottom: clamp(64px, 7vw, 100px) !important; }
+/* Hai section nền giấy liền nhau: bớt khoảng trống ở giữa */
+html.v5 .section:not(.alt):not(.rw-logos):not(.prefooter) + .section:not(.alt):not(.rw-logos):not(.prefooter) { padding-top: clamp(24px, 3vw, 40px); }
+/* Menu điện thoại: nền than ấm cùng màu thanh menu (thay nền xám xanh cũ) */
+@media (max-width: 980px) {
+  html.v5 .nav { background: var(--char) !important; }
+  html.v5 .nav .mega a, html.v5 .nav .mega-links a { color: #e6ddd0 !important; }
+  html.v5 .nav .mega a small, html.v5 .nav .mega a span { color: #b3a99c !important; }
+}
+/* Khung chat: mảng mint ở đáy nhỏ lại, không chiếm chỗ */
+html.v5 .chat-body { background-size: 150px auto; background-position: calc(100% + 60px) calc(100% + 50px); }
