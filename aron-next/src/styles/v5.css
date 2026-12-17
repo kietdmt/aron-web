@@ -1,0 +1,208 @@
+/* =====================================================================
+   v5 — Redwood ấm (chỉ áp dụng khi <html class="v4 v5">)
+   - Banner động (hero-home, hero-inner + HeroSwirl/HeroData/HeroAI) giữ nguyên 100%
+   - Nền xanh navy CHỈ còn trong banner; phần còn lại: giấy/kem sáng + than ấm
+   - Gỡ bỏ: xoá "v5" trong className của <html> (layout.tsx) và dòng import "v5.css"
+   ===================================================================== */
+html.v5 {
+  --paper: #FAF9F7; --cream-bg: #F3EADC; --char: #312D2A; --char-2: #3B3733; --char-3: #241F1C;
+  --rw-blue: #3A7CA5; --rw-sage: #5B8E64; --rw-slate: #6B6F9B; --rw-mauve: #A8667A; --rw-gold: #C99A4B;
+  --rw-terra: #C8664B; --rw-plum: #7B3A5A; --rw-green: #1F5A4D; --rw-pink: #E8C5C2; --rw-mint: #BFD8D6;
+  --ink: #25211e; --ink-2: #3b3631; --muted: #5d564e; --bg: #FAF9F7; --bg-alt: #F3EADC; --line: #E6E1D8;
+  --gold: #E0B060; --cream: #F3E3A6;
+  --shadow: 0 22px 38px -26px rgba(60, 40, 20, .45);
+}
+/* Biến màu cho các vùng nền tối (banner, header, footer, dải than) */
+html.v5 .hero, html.v5 .utility, html.v5 .site-header, html.v5 .site-footer, html.v5 .announce,
+html.v5 .rw-dark, html.v5 .hero-home + .section.alt {
+  --ink: #f4ede2; --ink-2: #d9d0c4; --muted: #b3a99c; --line: rgba(240, 214, 184, .16); --cream: #f0d6b8;
+}
+html.v5 body { background: var(--paper); background-attachment: scroll; color: var(--ink-2); }
+html.v5 h1, html.v5 h2, html.v5 h3, html.v5 .section-title { color: var(--ink); }
+html.v5 .material-symbols-outlined { color: var(--rw-terra); }
+html.v5 a.more, html.v5 .more, html.v5 .feature .more, html.v5 .prose a { color: #2f6f98; font-weight: 700; }
+html.v5 a.more:hover, html.v5 .more:hover, html.v5 .prose a:hover { color: var(--rw-green); }
+html.v5 .eyebrow { color: var(--rw-green); }
+html.v5 .hero .eyebrow, html.v5 .eyebrow.light { color: #f0c987; }
+
+/* ----- Thanh trên + menu: than ấm ----- */
+html.v5 .utility { background: var(--char-3); color: #cfc6ba; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+html.v5 .site-header { background: rgba(49, 45, 42, .94); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+html.v5 .nav-list > li > a, html.v5 .nav-list > li > button { color: #eee6da; }
+html.v5 .nav-list > li > a:hover, html.v5 .nav-list > li > button:hover, html.v5 .has-mega.is-open > button { color: #f0c987; border-bottom-color: var(--gold); }
+html.v5 .mega { background: var(--char); border-top: 1px solid rgba(255, 255, 255, .08); border-bottom: 3px solid var(--gold); box-shadow: 0 30px 50px rgba(20, 14, 10, .45); --ink: #f4ede2; --muted: #b3a99c; }
+html.v5 .mega-links a { color: #eee6da; border-bottom-color: rgba(255, 255, 255, .1); }
+html.v5 .mega-links a:hover { color: #f0c987; }
+html.v5 .mega-intro { border-right-color: rgba(255, 255, 255, .1); }
+@media (max-width: 900px) { html.v5 .nav { background: var(--char); border-bottom: 1px solid rgba(255, 255, 255, .08); } html.v5 .nav-list > li > a, html.v5 .nav-list > li > button { color: #eee6da; } }
+
+/* ----- Nền các khu vực: giấy / kem, có mảng màu Redwood ----- */
+html.v5 .section, html.v5 .prefooter { background: var(--paper); }
+html.v5 .section.alt { background: var(--cream-bg); border-block: 0; }
+html.v5 .section::before, html.v5 .section::after { opacity: 1; background-size: contain; }
+html.v5 .section:nth-of-type(4n+1)::before { width: 380px; height: 330px; left: -150px; right: auto; top: -90px; bottom: auto; background-image: url("/img/art/rw-pink-l.svg"); opacity: .75; }
+html.v5 .section:nth-of-type(4n+1)::after { width: 360px; height: 300px; right: -120px; left: auto; bottom: -110px; top: auto; background-image: url("/img/art/rw-mint.svg"); opacity: .8; }
+html.v5 .section:nth-of-type(4n+2)::before { width: 420px; height: 360px; left: -140px; right: auto; top: -80px; bottom: auto; background-image: url("/img/art/rw-mint.svg"); opacity: .85; }
+html.v5 .section:nth-of-type(4n+2)::after { width: 330px; height: 380px; right: -110px; left: auto; top: -60px; bottom: auto; background-image: url("/img/art/rw-pink.svg"); opacity: .8; }
+html.v5 .section:nth-of-type(4n+3)::before { width: 330px; height: 380px; right: -120px; left: auto; top: -40px; bottom: auto; background-image: url("/img/art/rw-pink.svg"); opacity: .7; }
+html.v5 .section:nth-of-type(4n+3)::after { width: 340px; height: 300px; left: -120px; right: auto; bottom: -90px; top: auto; background-image: url("/img/art/rw-mint.svg"); opacity: .75; }
+html.v5 .section:nth-of-type(4n)::before { width: 128px; height: 108px; left: 16px; right: auto; top: 16px; bottom: auto; background-image: url("/img/art/rw-dash.svg"); opacity: 1; }
+html.v5 .section:nth-of-type(4n)::after { width: 360px; height: 300px; right: -120px; left: auto; bottom: -100px; top: auto; background-image: url("/img/art/rw-mint.svg"); opacity: .75; }
+html.v5 .section-title:not(.left)::after, html.v5 .section-title.left::after { background: linear-gradient(90deg, var(--gold), var(--rw-terra)); }
+
+/* ----- Thẻ: nền trắng, viền ấm ----- */
+html.v5 .feature, html.v5 .tile, html.v5 .slide, html.v5 .client-card, html.v5 .info-card, html.v5 .post-card, html.v5 .map-card, html.v5 .job-side, html.v5 .job-main {
+  background: #fff; border: 1px solid #E7DFD2; box-shadow: 0 22px 38px -26px rgba(60, 40, 20, .45), 0 2px 4px rgba(60, 40, 20, .05); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink-2);
+}
+html.v5 .feature:hover, html.v5 .tile:hover, html.v5 .slide:hover, html.v5 .client-card:hover, html.v5 .info-card:hover, html.v5 .post-card:hover { border-color: #E0B060; box-shadow: 0 0 0 4px rgba(224, 176, 96, .15), 0 26px 44px -24px rgba(180, 120, 40, .45); }
+html.v5 .feature p, html.v5 .slide p, html.v5 .info-card p, html.v5 .client-card p, html.v5 .post-card p { color: var(--muted); }
+html.v5 .client-card p span { color: var(--rw-green); }
+html.v5 .client-card .logo { background: #fff; border: 1px solid #EEE7DC; }
+html.v5 .tile { color: var(--ink); }
+html.v5 .feature::before { background: linear-gradient(90deg, var(--gold), var(--rw-terra)); }
+
+/* ----- Ô biểu tượng: gradient nhiều màu kiểu Redwood, icon trắng ----- */
+html.v5 .ico-tile, html.v5 .tile .material-symbols-outlined, html.v5 .info-card .material-symbols-outlined {
+  --c: var(--rw-blue); border: 0; color: #fff;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 72%, #000)) !important;
+  box-shadow: 0 10px 22px -6px color-mix(in srgb, var(--c) 75%, transparent), 0 1px 0 rgba(255, 255, 255, .5) inset, 0 -3px 6px rgba(0, 0, 0, .22) inset !important;
+}
+html.v5 .feature:nth-child(8n+2) .ico-tile, html.v5 .tile-grid li:nth-child(8n+2) .tile .material-symbols-outlined, html.v5 .info-card:nth-child(3n+2) .material-symbols-outlined { --c: var(--rw-sage); }
+html.v5 .feature:nth-child(8n+3) .ico-tile, html.v5 .tile-grid li:nth-child(8n+3) .tile .material-symbols-outlined, html.v5 .info-card:nth-child(3n+3) .material-symbols-outlined { --c: var(--rw-mauve); }
+html.v5 .feature:nth-child(8n+4) .ico-tile, html.v5 .tile-grid li:nth-child(8n+4) .tile .material-symbols-outlined { --c: var(--rw-slate); }
+html.v5 .feature:nth-child(8n+5) .ico-tile, html.v5 .tile-grid li:nth-child(8n+5) .tile .material-symbols-outlined { --c: var(--rw-gold); }
+html.v5 .feature:nth-child(8n+6) .ico-tile, html.v5 .tile-grid li:nth-child(8n+6) .tile .material-symbols-outlined { --c: var(--rw-terra); }
+html.v5 .feature:nth-child(8n+7) .ico-tile, html.v5 .tile-grid li:nth-child(8n+7) .tile .material-symbols-outlined { --c: var(--rw-plum); }
+html.v5 .feature:nth-child(8n) .ico-tile, html.v5 .tile-grid li:nth-child(8n) .tile .material-symbols-outlined { --c: var(--rw-green); }
+html.v5 .ico-tile .material-symbols-outlined, html.v5 .tile .material-symbols-outlined, html.v5 .info-card .material-symbols-outlined { color: #fff !important; }
+html.v5 .ico-tile .ico-img, html.v5 .ico-tile svg { filter: brightness(0) invert(1); }
+html.v5 .tile:hover .material-symbols-outlined { transform: scale(1.06) rotate(-3deg); }
+
+/* ----- Dải số liệu ngay dưới banner trang chủ: nối liền màu đáy banner ----- */
+html.v5 .hero-home + .section.alt { background: #1e3346; margin-top: 0; padding: clamp(36px, 4vw, 52px) 0; }
+html.v5 .hero-home + .section.alt::before, html.v5 .hero-home + .section.alt::after { display: none; }
+html.v5 .hero-home + .section.alt .stats { background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; }
+html.v5 .hero-home + .section.alt .stats li + li::before { background: rgba(240, 214, 184, .2); }
+html.v5 .stats strong { background: linear-gradient(180deg, #fbe3ae, #e0b060 55%, #b97f36); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.v5 .hero-home + .section.alt .stats span { color: #d9d0c4; }
+/* Dải số liệu ở trang con: than ấm */
+html.v5 .section.alt:has(.stats):not(.hero-home + .section.alt) { background: linear-gradient(170deg, var(--char-2), #2a2623); --ink: #f4ede2; --ink-2: #d9d0c4; --muted: #b3a99c; color: #d9d0c4; }
+html.v5 .section.alt:has(.stats) .stats-cta p, html.v5 .section.alt:has(.stats) .stats span { color: #d9d0c4; }
+html.v5 .section.alt:has(.stats)::before, html.v5 .section.alt:has(.stats)::after { display: none; }
+html.v5 .stats span { color: var(--muted); }
+
+/* ----- Khối CTA có ảnh ghép (ctaCollage): nền giấy + khối màu sau ảnh ----- */
+html.v5 .section.dark { background: var(--paper); color: var(--ink-2); }
+html.v5 .section.dark h2 { color: var(--ink); }
+html.v5 .section.dark::before { width: 128px; height: 108px; left: 16px; right: auto; top: 16px; bottom: auto; background-image: url("/img/art/rw-dash.svg"); opacity: 1; }
+html.v5 .section.dark::after { width: 330px; height: 380px; right: -110px; left: auto; top: -60px; bottom: auto; background-image: url("/img/art/rw-pink.svg"); opacity: .8; }
+html.v5 .section.dark .collage { position: relative; isolation: isolate; }
+html.v5 .section.dark .collage::before { content: ""; position: absolute; left: -22px; top: -22px; width: 120px; height: 120px; border-radius: 24px; background: var(--rw-green); z-index: -1; }
+html.v5 .section.dark .collage::after { content: ""; position: absolute; right: -18px; bottom: -18px; width: 90px; height: 90px; border-radius: 50%; background: var(--rw-terra); z-index: -1; }
+html.v5 .section.dark .collage img { box-shadow: 0 22px 40px -24px rgba(60, 40, 20, .55); }
+
+/* ----- Khối khách hàng (logo chuyển động): nền kem + mảng màu ----- */
+html.v5 .section.rw-logos {
+  background:
+    url("/img/art/rw-dash.svg") 0 0 / 120px auto no-repeat,
+    url("/img/art/rw-dash.svg") calc(100% - 20px) calc(100% - 150px) / 130px auto no-repeat,
+    url("/img/art/rw-mint.svg") -120px -60px / 520px auto no-repeat,
+    url("/img/art/rw-pink.svg") calc(100% + 140px) -40px / 420px auto no-repeat,
+    url("/img/art/rw-wave.svg") -40px 100% / 480px auto no-repeat,
+    url("/img/art/rw-terra.svg") 100% 100% / 360px auto no-repeat,
+    #F2EADD;
+}
+html.v5 .section.rw-logos::before, html.v5 .section.rw-logos::after { display: none; }
+html.v5 .hive-dot { border-color: #EEE7DC; box-shadow: 0 24px 40px -20px rgba(60, 40, 20, .45), 0 2px 6px rgba(60, 40, 20, .08); }
+html.v5 .hive-dot:hover, html.v5 .hive-dot:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(224, 176, 96, .35), 0 12px 28px rgba(60, 40, 20, .25); }
+html.v5 .hive-dot::before { border-color: var(--gold); }
+html.v5 .orbit-hint { color: var(--muted); }
+html.v5 .orbit-hint .material-symbols-outlined { color: var(--rw-terra); }
+html.v5 .orbit-detail::before { background: linear-gradient(90deg, var(--gold), var(--rw-terra), var(--rw-pink)); }
+html.v5 .orbit-detail p span { color: var(--rw-green); }
+html.v5 .orbit-backdrop { background: rgba(243, 234, 220, .82); }
+
+/* ----- Nút viền trên nền sáng ----- */
+html.v5 .btn-outline, html.v5 .btn.btn-outline { color: var(--char) !important; border: 2px solid rgba(49, 45, 42, .5) !important; background-color: transparent !important; }
+html.v5 .btn-outline:hover, html.v5 .btn.btn-outline:hover { background-color: var(--char) !important; color: #fff !important; border-color: var(--char) !important; box-shadow: none !important; }
+html.v5 .hero .btn-outline, html.v5 .announce .btn-outline { color: #fff !important; border-color: rgba(255, 255, 255, .75) !important; }
+
+/* ----- Biểu mẫu ----- */
+html.v5 input, html.v5 textarea, html.v5 select { background: #fff; border: 1.5px solid #DCD3C6; color: var(--ink); }
+html.v5 input::placeholder, html.v5 textarea::placeholder { color: #8a8178; }
+html.v5 input:focus, html.v5 textarea:focus, html.v5 select:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(224, 176, 96, .22); }
+html.v5 .field label { color: var(--ink); }
+html.v5 select option { color: var(--ink); }
+html.v5 .note.ok { background: #E3EFE6; color: #1F5A4D; }
+html.v5 .note.err { background: #F8E1DA; color: #8E3F2A; }
+html.v5 .hero input { background: rgba(255, 255, 255, .95); }
+
+/* ----- Blog, bài viết, trang pháp lý ----- */
+html.v5 .blog-hero { background-color: var(--char) !important; background-image: url("/img/art/rw-dash.svg"), url("/img/art/rw-plum.svg"), url("/img/art/rw-terra.svg") !important; background-size: 120px auto, 360px auto, 300px auto !important; background-position: 24px 24px, calc(100% + 80px) -60px, 100% 100% !important; background-repeat: no-repeat !important; }
+html.v5 .post-body h3 a, html.v5 .post-side li a { color: var(--ink); }
+html.v5 .post-body h3 a:hover, html.v5 .post-side li a:hover { color: var(--rw-terra); }
+html.v5 .post-cover em { background: var(--cream-bg); color: #8a5a1d; }
+html.v5 .prose, html.v5 .prose p, html.v5 .prose li { color: var(--ink-2); }
+html.v5 .prose h2, html.v5 .prose h3, html.v5 .prose strong { color: var(--ink); }
+html.v5 .prose code { background: #F3EADC; color: #8E3F2A; }
+html.v5 .plain-links a { color: var(--ink); border-bottom-color: var(--line); }
+html.v5 .plain-links a:hover, html.v5 .fact h3 { color: var(--rw-terra); }
+
+/* ----- Thông báo, cuối trang, chân trang: than ấm ----- */
+html.v5 .announce { background: linear-gradient(90deg, var(--char-2), var(--char)); border-block: 0; }
+html.v5 .prefooter { background: var(--paper); border-top: 1px solid var(--line); }
+html.v5 .site-footer { background: var(--char-3); border-top: 0; }
+html.v5 .site-footer a:hover { color: #f0c987; }
+
+@media (max-width: 760px) {
+  html.v5 .section::before, html.v5 .section::after { opacity: .35; transform: scale(.6); }
+  html.v5 .section.rw-logos { background-size: 80px auto, 80px auto, 300px auto, 240px auto, 280px auto, 200px auto; }
+}
+
+/* =================== ARON Assistant (khung chat) =================== */
+html.v5 .chat-fab { width: 64px; height: 64px; background: var(--char) !important; background-image: none !important; box-shadow: 0 16px 30px -12px rgba(49, 45, 42, .7); }
+html.v5 .chat-fab::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--gold); opacity: .55; pointer-events: none; }
+html.v5 .chat-fab svg { width: 34px; height: 34px; }
+html.v5 .chat-fab .chat-fab-dot { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--rw-terra); border: 2px solid #fff; }
+html.v5 .chat-fab.ping::after { border-color: var(--gold); }
+html.v5 .chat-teaser { color: var(--char); border-color: #E8DFD2; box-shadow: 0 18px 36px -18px rgba(60, 40, 20, .45); }
+html.v5 .chat-teaser-ava { background: linear-gradient(145deg, #D9886E, var(--rw-terra) 55%, #A9503A); color: #FFF4E6 !important; }
+html.v5 .chat-teaser-x { color: #7A7067; }
+html.v5 .chat-panel { border-radius: 22px; border: 1px solid #E8DFD2; box-shadow: 0 30px 60px -28px rgba(60, 40, 20, .55), 0 10px 30px rgba(20, 14, 10, .18); }
+html.v5 .chat-head { position: relative; overflow: hidden; isolation: isolate; background: var(--char); color: #F4EDE2; padding: 16px 14px 16px 16px; }
+html.v5 .chat-head::before { content: ""; position: absolute; right: -40px; top: -30px; width: 140px; height: 110px; z-index: -1; background: url("/img/art/rw-plum.svg") center / contain no-repeat; opacity: .55; }
+html.v5 .chat-head small { color: #D9D0C4; }
+html.v5 .chat-head small i { background: #86C39A; box-shadow: 0 0 0 3px rgba(134, 195, 154, .25); }
+html.v5 .chat-ava { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(145deg, #D9886E, var(--rw-terra) 55%, #A9503A); color: #FFF4E6 !important; box-shadow: 0 8px 16px -6px rgba(200, 102, 75, .7); }
+html.v5 .chat-x, html.v5 .chat-x .material-symbols-outlined { color: #F4EDE2 !important; }
+html.v5 .chat-body { position: relative; background: #F8F4EE url("/img/art/rw-mint.svg") calc(100% + 90px) calc(100% + 70px) / 220px auto no-repeat; }
+html.v5 .chat-msg.bot { color: var(--char); border-color: #E8DFD2; box-shadow: 0 6px 14px -10px rgba(60, 40, 20, .35); }
+html.v5 .chat-msg small { color: #7A7067; border-top: 1px dashed #E8DFD2; padding-top: 8px; }
+html.v5 .chat-msg.me { background: var(--rw-green); }
+html.v5 .chat-chips { flex-direction: column; align-items: flex-start; }
+html.v5 .chat-chips button { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #E1D7C9; color: var(--char); background: #fff; padding: 6px 14px 6px 6px; font-weight: 600; box-shadow: 0 4px 10px -8px rgba(60, 40, 20, .4); }
+html.v5 .chat-chips button:hover { background: var(--char); color: #fff; border-color: var(--char); }
+html.v5 .chat-chips .chip-ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; color: #fff !important; background: var(--rw-terra); }
+html.v5 .chat-chips button:nth-child(2) .chip-ic { background: var(--rw-green); }
+html.v5 .chat-chips button:nth-child(3) .chip-ic { background: var(--rw-plum); }
+html.v5 .chat-typing i:nth-child(1) { background: var(--gold); } html.v5 .chat-typing i:nth-child(2) { background: var(--rw-terra); } html.v5 .chat-typing i:nth-child(3) { background: var(--rw-sage); }
+html.v5 .chat-leadbtn { color: #A9503A; }
+html.v5 .chat-lead { border-color: #E8DFD2; }
+html.v5 .chat-lead p { color: #8E3F2A; }
+html.v5 .chat-input { border-top-color: #EEE6DA; }
+html.v5 .chat-input input { border: 1.5px solid #E1D7C9 !important; color: var(--char) !important; -webkit-text-fill-color: var(--char); caret-color: var(--char); }
+html.v5 .chat-input input:focus { outline: 0; border-color: var(--gold) !important; box-shadow: 0 0 0 4px rgba(224, 176, 96, .22); }
+html.v5 .chat-input input::selection { background: #F3E3A6; color: var(--char); }
+html.v5 .chat-input button { width: 46px; height: 46px; color: #2a2018; background: linear-gradient(135deg, #f3e3a6, #f4c3a0 55%, #f0a092); box-shadow: 0 10px 20px -10px rgba(200, 110, 80, .7); }
+html.v5 .chat-input button .material-symbols-outlined { color: #2a2018 !important; }
+html.v5 .chat-input button:disabled { opacity: .45; box-shadow: none; }
+html.v5 .utility .material-symbols-outlined, html.v5 .site-header .material-symbols-outlined, html.v5 .site-footer .material-symbols-outlined, html.v5 .hero .material-symbols-outlined, html.v5 .announce .material-symbols-outlined { color: #f0c987; }
+html.v5 .blog-search .material-symbols-outlined { color: var(--char) !important; }
+html.v5 .blog-search input { color: var(--char) !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html.v5 .blog-search button { background: linear-gradient(135deg, #f3e3a6, #f4c3a0 55%, #f0a092); }
+html.v5 .blog-search button:hover { background: #f3e3a6; }
+html.v5 .mega-intro, html.v5 .mega-intro p, html.v5 .mega .muted { color: #cfc6ba !important; }
+html.v5 .mega-title { color: #f4ede2 !important; }
+
+/* Banner trang chủ: nền navy xanh dương như bản thiết kế (thay cho nền teal + đồi hồng của v4). Hiệu ứng lá bay và hình minh hoạ giữ nguyên */
+html.v5 .hero-home { background-color: #1e3346 !important; background-image: url("/img/art/bg-hero-v5.svg") !important; background-size: cover !important; background-position: center bottom !important; }

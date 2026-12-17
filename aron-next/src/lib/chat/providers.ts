@@ -22,7 +22,7 @@ export class ChatError extends Error {
 
 const TIMEOUT = 25_000;
 
-async function gemini(system: string, msgs: Msg[]): Promise<string> {
+async function gemini(system: string, msgs: Msg[], maxTokens = 1500): Promise<string> {
   const model = process.env.GEMINI_MODEL || "gemini-3.6-flash";
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
@@ -30,7 +30,7 @@ async function gemini(system: string, msgs: Msg[]): Promise<string> {
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
       contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-      generationConfig: { temperature: 0.4, maxOutputTokens: 1500 },
+      generationConfig: { temperature: 0.4, maxOutputTokens: maxTokens },
     }),
     signal: AbortSignal.timeout(TIMEOUT),
   });
@@ -42,13 +42,13 @@ async function gemini(system: string, msgs: Msg[]): Promise<string> {
   return (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("").trim();
 }
 
-async function claude(system: string, msgs: Msg[]): Promise<string> {
+async function claude(system: string, msgs: Msg[], maxTokens = 700): Promise<string> {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY!, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({
       model: process.env.CLAUDE_MODEL || "claude-haiku-5-5",
-      max_tokens: 700,
+      max_tokens: maxTokens,
       temperature: 0.4,
       system,
       messages: msgs,
@@ -63,11 +63,11 @@ async function claude(system: string, msgs: Msg[]): Promise<string> {
   return (j.content ?? []).filter((b) => b.type === "text").map((b) => b.text ?? "").join("").trim();
 }
 
-export async function generate(system: string, msgs: Msg[]): Promise<string> {
+export async function generate(system: string, msgs: Msg[], maxTokens?: number): Promise<string> {
   const p = chatProvider();
   if (!p) throw new ChatError("unavailable");
   try {
-    return p === "gemini" ? await gemini(system, msgs) : await claude(system, msgs);
+    return p === "gemini" ? await gemini(system, msgs, maxTokens) : await claude(system, msgs, maxTokens);
   } catch (e) {
     if (e instanceof ChatError) throw e;
     console.error("chat provider", p, e instanceof Error ? e.message : e);

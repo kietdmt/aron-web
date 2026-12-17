@@ -10,6 +10,7 @@ import ChatWidget from "@/components/ChatWidget";
 import ScrollReveal from "@/components/ScrollReveal";
 import { chatEnabled } from "@/lib/chat/providers";
 import "@/styles/globals.css";
+import "@/styles/v5.css"; // v5: Redwood ấm — gỡ dòng này và chữ "v5" bên dưới để quay lại giao diện v4
 
 const font = Montserrat({ subsets: ["latin", "vietnamese"], display: "swap", variable: "--font-sans" });
 const serif = Source_Serif_4({ subsets: ["latin", "vietnamese"], display: "swap", variable: "--font-serif" });
@@ -33,7 +34,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   const nav = getNav(locale);
   return (
-    <html lang={locale} className={`${font.variable} ${serif.variable} v4`}>
+    <html lang={locale} className={`${font.variable} ${serif.variable} v4 v5`}>
       <head>
         <link
           rel="stylesheet"

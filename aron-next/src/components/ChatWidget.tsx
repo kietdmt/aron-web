@@ -7,6 +7,7 @@ import type { Locale } from "@/lib/i18n";
 type Msg = { role: "user" | "assistant"; content: string };
 const KEY = "aron-chat-v1";
 const TK = "aron-chat-teaser";
+const CHIP_ICONS = ["deployed_code", "smart_display", "work"]; // biểu tượng cho 3 nút gợi ý (dịch vụ · demo · tuyển dụng)
 
 const S = {
   vi: {
@@ -156,7 +157,8 @@ export default function ChatWidget({ locale }: { locale: Locale }) {
             </div>
           )}
           <button type="button" className={`chat-fab${teaser ? " ping" : ""}`} onClick={() => { setTeaser(false); setOpen(true); }} aria-label={s.open}>
-            <span className="material-symbols-outlined" aria-hidden="true">chat</span>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10.5A4.5 4.5 0 0 1 12.5 6h15A4.5 4.5 0 0 1 32 10.5v10a4.5 4.5 0 0 1-4.5 4.5H17l-6.2 5.2c-.7.6-1.8.1-1.8-.8V25A4.5 4.5 0 0 1 8 20.5Z" fill="#F4EDE2" /><circle cx="14" cy="15.5" r="2.1" fill="#E0B060" /><circle cx="20" cy="15.5" r="2.1" fill="#C8664B" /><circle cx="26" cy="15.5" r="2.1" fill="#5B8E64" /></svg>
+            {teaser && <span className="chat-fab-dot" aria-hidden="true" />}
           </button>
         </div>
       )}
@@ -172,7 +174,7 @@ export default function ChatWidget({ locale }: { locale: Locale }) {
           <div className="chat-body" ref={boxRef} aria-live="polite">
             <div className="chat-msg bot">{s.hello}<small>{s.note}</small></div>
             {msgs.length === 0 && (
-              <div className="chat-chips">{s.chips.map((c) => <button key={c} type="button" onClick={() => send(c)}>{c}</button>)}</div>
+              <div className="chat-chips">{s.chips.map((c, k) => <button key={c} type="button" onClick={() => send(c)}><span className="chip-ic material-symbols-outlined" aria-hidden="true">{CHIP_ICONS[k % CHIP_ICONS.length]}</span>{c}</button>)}</div>
             )}
             {msgs.map((m, i) => <div key={i} className={`chat-msg ${m.role === "user" ? "me" : "bot"}`}>{m.content}</div>)}
             {busy && <div className="chat-msg bot chat-typing" aria-label={s.typing}><i /><i /><i /></div>}
@@ -195,7 +197,7 @@ export default function ChatWidget({ locale }: { locale: Locale }) {
           <form className="chat-input" onSubmit={(e) => { e.preventDefault(); void send(input); }}>
             <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder={s.placeholder} maxLength={1000} aria-label={s.placeholder} />
             <button type="submit" disabled={busy || !input.trim()} aria-label={s.send}>
-              <span className="material-symbols-outlined" aria-hidden="true">send</span>
+              <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
             </button>
           </form>
         </section>

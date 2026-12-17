@@ -33,6 +33,9 @@ const statValue = (v: string) => {
 /** Chỉ cho phép URL nhúng bản đồ Google (tránh iframe tuỳ ý nếu dữ liệu DB bị sửa). */
 const safeMap = (u: string) => (u.startsWith("https://www.google.com/maps/embed") ? u : "");
 
+/** v5: icon nét trắng (public/img/icons-w) để đặt trên ô màu; icon khác giữ nguyên. */
+const tileIcon = (n: string) => (n.startsWith("/img/icons/") ? n.replace("/img/icons/", "/img/icons-w/") : n);
+
 function Paragraphs({ items }: { items?: string[] }) {
   if (!items?.length) return null;
   return <div className="intro">{items.map((p, i) => <p key={i}>{p}</p>)}</div>;
@@ -109,7 +112,7 @@ export default function Blocks({ blocks, locale, jobSlug, heroFx }: { blocks: Bl
                   <ul className={`feature-grid cols-${b.cols || 3} ${b.variant}`}>
                     {b.items.map((it, k) => (
                       <li key={k} className="feature">
-                        <span className="ico-tile"><Icon name={it.icon} size={b.variant === "icons" ? 40 : 32} /></span>
+                        <span className="ico-tile"><Icon name={tileIcon(it.icon)} size={b.variant === "icons" ? 40 : 32} /></span>
                         <h3>{it.title}</h3>
                         {it.text && <p>{it.text}</p>}
                         {it.link && <Link className="more" href={L(it.link.href)}>{it.link.label} →</Link>}
@@ -263,7 +266,7 @@ export default function Blocks({ blocks, locale, jobSlug, heroFx }: { blocks: Bl
 
           case "logoStrip":
             return (
-              <section key={i} className="section">
+              <section key={i} className="section rw-logos">
                 <div className="container">
                   <h2 className="section-title">{b.title}</h2>
                   <LogoOrbitSection logos={b.logos} locale={locale} link={b.link} />
