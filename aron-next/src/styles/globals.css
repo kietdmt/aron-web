@@ -761,3 +761,9 @@ html.v4 .chat-lead textarea {
 html.v4 .chat-input input::placeholder,
 html.v4 .chat-lead input::placeholder { color: #8a949a !important; opacity: 1; -webkit-text-fill-color: #8a949a; }
 html.v4 .chat-input input::selection { background: #bfe3e0; color: #1f2a30; }
+
+/* Nút đăng nhập quản trị ở chân trang */
+.legal-links { display: inline-flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.legal-links .admin-link { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; font-size: .85rem; font-weight: 600; opacity: .85; transition: opacity .2s, border-color .2s, background .2s; }
+.legal-links .admin-link::before { content: ""; width: 13px; height: 13px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.legal-links .admin-link:hover { opacity: 1; border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.08); }

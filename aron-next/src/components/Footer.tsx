@@ -49,7 +49,10 @@ export default function Footer({ locale, nav }: { locale: Locale; nav: Nav }) {
       </div>
       <div className="container legal">
         <span>© {new Date().getFullYear()} ARON Consulting Services JSC. {t("rights", locale)}</span>
-        <Link href={localizeHref(locale, "/sitemap/")}>{t("sitemap", locale)}</Link>
+        <span className="legal-links">
+          <Link href={localizeHref(locale, "/sitemap/")}>{t("sitemap", locale)}</Link>
+          <a className="admin-link" href="/admin/login" rel="nofollow">{locale === "vi" ? "Đăng nhập quản trị" : "Admin login"}</a>
+        </span>
       </div>
     </footer>
   );
