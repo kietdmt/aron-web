@@ -18,7 +18,7 @@ const DEFAULT_GREET: Record<FxId, { vi: string; en: string }> = {
   newyear: { vi: "Chúc mừng năm mới", en: "Happy New Year" },
   tet: { vi: "Chúc mừng năm mới · An khang thịnh vượng", en: "Happy Lunar New Year · Prosperity and peace" },
 };
-const TX = { vi: { off: "Tắt hiệu ứng" }, en: { off: "Turn off effects" } };
+const TX = { vi: { off: "Tắt hiệu ứng", on: "Bật lại hiệu ứng mùa lễ" }, en: { off: "Turn off effects", on: "Turn seasonal effects back on" } };
 const todayVN = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
 
 function pick(list: FxConfig[]): FxConfig | null {
@@ -111,19 +111,24 @@ const pickOne = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 export default function SeasonalFx({ list, locale }: { list: FxConfig[]; locale: Locale }) {
   const [fx, setFx] = useState<FxConfig | null>(null);
   const [showPill, setShowPill] = useState(false);
+  const [off, setOff] = useState(false); // khách đã bấm tắt: chỉ còn nút tròn nhỏ để bật lại
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const c = pick(list);
     if (!c) return;
-    try { if (c.start !== "preview" && localStorage.getItem(`aron-fx-off-${c.id}-${c.start}`) === "1") return; } catch { /* bỏ qua */ }
+    // Xem thử (?fx=...) luôn hiện, kể cả khi trước đó đã bấm "Tắt hiệu ứng" trên máy này
+    const preview = new URLSearchParams(location.search).has("fx");
+    let wasOff = false;
+    try { wasOff = !preview && localStorage.getItem(`aron-fx-off-${c.id}-${c.start}`) === "1"; } catch { /* bỏ qua */ }
     setFx(c);
+    setOff(wasOff);
     const t = window.setTimeout(() => setShowPill(true), 1400);
     return () => clearTimeout(t);
   }, [list]);
 
   useEffect(() => {
-    if (!fx) return;
+    if (!fx || off) return;
     const root = document.documentElement;
     const cls = `fx-${fx.id}`;
     root.classList.add(cls);
@@ -426,20 +431,21 @@ export default function SeasonalFx({ list, locale }: { list: FxConfig[]; locale:
       document.removeEventListener("visibilitychange", onVis);
       done();
     };
-  }, [fx]);
+  }, [fx, off]);
 
   if (!fx) return null;
   const turnOff = () => {
     try { if (fx.start !== "preview") localStorage.setItem(`aron-fx-off-${fx.id}-${fx.start}`, "1"); } catch { /* bỏ qua */ }
-    setFx(null);
+    setOff(true);
+  };
+  const turnOn = () => {
+    try { localStorage.removeItem(`aron-fx-off-${fx.id}-${fx.start}`); } catch { /* bỏ qua */ }
+    setOff(false);
+    setShowPill(true);
   };
   const greet = (fx.greeting[locale] || DEFAULT_GREET[fx.id][locale]).trim();
-  return (
+  const icon = (
     <>
-      <canvas ref={canvasRef} className="sfx-canvas" aria-hidden="true" />
-      {greet && (
-        <div className={`sfx-pill sfx-${fx.id}${showPill ? " is-in" : ""}`} role="note">
-          <span className="sfx-ico" aria-hidden="true">
             {fx.id === "noel" ? (
               <svg viewBox="0 0 24 24"><path d="M12 2.5l4.6 6.4h-2.5l4 5.4h-3l3.6 5H5.3l3.6-5h-3l4-5.4H7.4z" fill="#2E7D5B" /><rect x="10.8" y="19.3" width="2.4" height="2.9" rx=".5" fill="#8a5a1d" /><circle cx="12" cy="2.8" r="1.6" fill="#F0C987" /><circle cx="10" cy="12" r=".9" fill="#F28B6B" /><circle cx="14" cy="16" r=".9" fill="#F0C987" /><circle cx="13" cy="9.5" r=".8" fill="#BFD8D6" /></svg>
             ) : fx.id === "newyear" ? (
@@ -447,7 +453,20 @@ export default function SeasonalFx({ list, locale }: { list: FxConfig[]; locale:
             ) : (
               <svg viewBox="-12 -12 24 24">{[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx="0" cy="-5.4" rx="4.2" ry="5.8" fill="#F5B21F" transform={`rotate(${a})`} />)}<circle r="2.6" fill="#B4581A" /></svg>
             )}
-          </span>
+    </>
+  );
+  if (off)
+    return (
+      <button type="button" className={`sfx-mini sfx-${fx.id}`} onClick={turnOn} aria-label={TX[locale].on} title={TX[locale].on}>
+        <span className="sfx-ico" aria-hidden="true">{icon}</span>
+      </button>
+    );
+  return (
+    <>
+      <canvas ref={canvasRef} className="sfx-canvas" aria-hidden="true" />
+      {greet && (
+        <div className={`sfx-pill sfx-${fx.id}${showPill ? " is-in" : ""}`} role="note">
+          <span className="sfx-ico" aria-hidden="true">{icon}</span>
           <span className="sfx-text">{greet}</span>
           <button type="button" className="sfx-off" onClick={turnOff} aria-label={TX[locale].off} title={TX[locale].off}>✕</button>
         </div>

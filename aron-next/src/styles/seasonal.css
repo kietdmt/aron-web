@@ -31,3 +31,14 @@
   .sfx-pill { transition: none; }
   .sfx-pill::before { animation: none; }
 }
+
+/* Sau khi khách tắt: nút tròn nhỏ để bật lại (mờ, rõ lên khi rê chuột) */
+.sfx-mini { position: fixed; left: 18px; bottom: 18px; z-index: 46; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid #E7DFD2;
+  background: rgba(255, 255, 255, .92); display: grid; place-items: center; cursor: pointer; opacity: .55;
+  box-shadow: 0 10px 22px -14px rgba(49, 45, 42, .6); transition: opacity .25s, transform .25s; animation: sfx-mini-in .4s ease both; }
+.sfx-mini:hover, .sfx-mini:focus-visible { opacity: 1; transform: scale(1.08); }
+.sfx-mini:focus-visible { outline: 3px solid #E0B060; outline-offset: 2px; }
+.sfx-mini .sfx-ico { width: 32px; height: 32px; }
+@keyframes sfx-mini-in { from { opacity: 0; transform: scale(.6); } }
+@media (max-width: 760px) { .sfx-mini { left: 12px; bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { .sfx-mini { animation: none; transition: none; } }
