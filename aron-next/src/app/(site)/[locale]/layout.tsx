@@ -9,6 +9,8 @@ import PreFooter from "@/components/PreFooter";
 import ChatWidget from "@/components/ChatWidget";
 import ScrollReveal from "@/components/ScrollReveal";
 import Fx from "@/components/Fx";
+import SeasonalFx from "@/components/SeasonalFx";
+import { getSeasonalFx } from "@/lib/seasonal";
 import { chatEnabled } from "@/lib/chat/providers";
 import "@/styles/globals.css";
 import "@/styles/fx.css"; // hiệu ứng: icon tự vẽ, parallax, thẻ nghiêng, chuyển trang
@@ -35,6 +37,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const nav = getNav(locale);
+  const seasonal = await getSeasonalFx();
   return (
     <html lang={locale} className={`${font.variable} ${serif.variable} v4 v5`}>
       <head>
@@ -50,6 +53,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <Footer locale={locale} nav={nav} />
         <ScrollReveal />
         <Fx />
+        <SeasonalFx list={seasonal} locale={locale} />
         {chatEnabled() && <ChatWidget locale={locale} />}
       </body>
     </html>

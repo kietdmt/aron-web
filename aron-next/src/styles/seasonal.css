@@ -1,0 +1,33 @@
+/* Hiệu ứng mùa lễ (SeasonalFx.tsx) */
+.sfx-canvas { position: fixed; inset: 0; z-index: 45; pointer-events: none; }
+
+/* Lời chúc nhỏ góc dưới bên trái (nút chat ở góc phải) */
+.sfx-pill { position: fixed; isolation: isolate; left: 18px; bottom: 18px; z-index: 46; display: flex; align-items: center; gap: 10px; max-width: min(420px, calc(100vw - 110px));
+  padding: 8px 8px 8px 10px; border-radius: 999px; background: rgba(255, 255, 255, .94); border: 1px solid #E7DFD2; color: #312D2A;
+  box-shadow: 0 16px 30px -18px rgba(49, 45, 42, .55); font-size: .86rem; font-weight: 600; line-height: 1.3;
+  opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.sfx-pill.is-in { opacity: 1; transform: none; }
+.sfx-pill::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--sfx-a, 0deg), transparent 0 70%, #F0C987 80%, #C8664B 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: sfx-spin 4s linear infinite; }
+@property --sfx-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes sfx-spin { to { --sfx-a: 360deg; } }
+.sfx-ico { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #F3EADC; }
+.sfx-ico svg { width: 20px; height: 20px; }
+.sfx-newyear .sfx-ico { background: #312D2A; }
+.sfx-tet .sfx-ico { background: #FBE3E8; }
+.sfx-text { min-width: 0; }
+.sfx-off { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 0; background: transparent; color: #8a8378; cursor: pointer; font: inherit; font-size: .8rem; }
+.sfx-off:hover { background: #F3EADC; color: #312D2A; }
+.sfx-off:focus-visible { outline: 3px solid #E0B060; outline-offset: 1px; }
+
+/* Noel: dây đèn được vẽ trên canvas (SeasonalFx.tsx) */
+
+@media (max-width: 760px) {
+  .sfx-pill { left: 12px; bottom: 12px; font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sfx-pill { transition: none; }
+  .sfx-pill::before { animation: none; }
+}
