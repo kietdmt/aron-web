@@ -18,7 +18,7 @@ export default function ClientForm({ mode, row, canDelete }: { mode: "create" | 
       <h3>{mode === "create" ? "Thêm khách hàng" : row?.name}</h3>
       <div className="two-col">
         <label className="fe-row"><span>Tên</span><input name="name" defaultValue={row?.name} required maxLength={200} /></label>
-        <label className="fe-row"><span>Thứ tự</span><input name="sort" type="number" min={0} defaultValue={row?.sort ?? 0} /></label>
+        <label className="fe-row"><span>Thứ tự (số lớn hiện trước)</span><input name="sort" type="number" min={0} defaultValue={row?.sort ?? 0} /></label>
         <label className="fe-row"><span>Ngành (VI)</span><input name="industry_vi" defaultValue={row?.industry?.vi ?? ""} /></label>
         <label className="fe-row"><span>Ngành (EN)</span><input name="industry_en" defaultValue={row?.industry?.en ?? ""} /></label>
         <label className="fe-row"><span>Địa điểm (VI)</span><input name="location_vi" defaultValue={row?.location?.vi ?? ""} /></label>

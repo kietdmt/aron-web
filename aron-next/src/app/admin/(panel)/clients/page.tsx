@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Clients() {
   const ctx = await requirePerm("clients.edit");
-  const { data } = await ctx.supabase.from("clients").select("id,sort,name,logo,industry,location,published").order("sort");
+  const { data } = await ctx.supabase.from("clients").select("id,sort,name,logo,industry,location,published").order("sort", { ascending: false }).order("name");
   const canDelete = can(ctx.role, "content.delete");
   return (
     <>

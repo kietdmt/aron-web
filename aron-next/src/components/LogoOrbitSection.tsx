@@ -8,7 +8,7 @@ const norm = (s: string) => s.toLowerCase().replace(/\.[a-z0-9]+$/, "").replace(
 export default async function LogoOrbitSection({ logos, locale, link }: { logos: string[]; locale: Locale; link: { label: string; href: string } }) {
   const data = await getClients(locale);
   // Hiển thị toàn bộ khách hàng đang bật "Hiển thị"; số thứ tự nhỏ xếp trước (gần tâm nhất)
-  const all = [...data.items].filter((c) => c.logo).sort((x, y) => (x.sort ?? 0) - (y.sort ?? 0));
+  const all = [...data.items].filter((c) => c.logo).sort((x, y) => (y.sort ?? 0) - (x.sort ?? 0)); // số Thứ tự lớn hiện trước
   const items: OrbitItem[] = all.length
     ? all.map((c) => ({ logo: c.logo, name: c.name, industry: c.industry, location: c.location }))
     : logos.map((logo) => {

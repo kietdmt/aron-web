@@ -74,7 +74,7 @@ const clientsSeed = seedClients as unknown as SeedClients;
 export const getClients = cache(async (locale: Locale): Promise<ClientsData> => {
   if (hasSupabase()) {
     try {
-      const { data } = await createPublicClient().from("clients").select("name,logo,industry,location,sort").eq("published", true).order("sort");
+      const { data } = await createPublicClient().from("clients").select("name,logo,industry,location,sort").eq("published", true).order("sort", { ascending: false }).order("name");
       if (data && data.length)
         return {
           industryLabel: clientsSeed.labels.industry[locale],
@@ -86,7 +86,7 @@ export const getClients = cache(async (locale: Locale): Promise<ClientsData> => 
   return {
     industryLabel: clientsSeed.labels.industry[locale],
     locationLabel: clientsSeed.labels.location[locale],
-    items: clientsSeed.items.map((c, i) => ({ name: c.name, logo: c.logo, industry: c.industry[locale], location: c.location[locale], sort: (c as { sort?: number }).sort ?? i })),
+    items: clientsSeed.items.map((c, i) => ({ name: c.name, logo: c.logo, industry: c.industry[locale], location: c.location[locale], sort: (c as { sort?: number }).sort ?? i })).sort((a, b) => b.sort - a.sort), // số Thứ tự lớn hiện trước
   };
 });
 
